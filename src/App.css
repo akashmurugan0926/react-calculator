@@ -1,0 +1,35 @@
+.app-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #020617; /* Very dark navy */
+}
+
+/* The Background Blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px); /* Creates the soft glow effect */
+  z-index: 0;
+}
+
+.blob-purple {
+  width: 500px;
+  height: 500px;
+  background: linear-gradient(135deg, #7c3aed, #4c1d95);
+  top: -100px;
+  left: -150px;
+  opacity: 0.8;
+}
+
+.blob-green {
+  width: 600px;
+  height: 600px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  bottom: -200px;
+  right: -150px;
+  opacity: 0.7;
+}

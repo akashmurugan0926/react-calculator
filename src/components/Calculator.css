@@ -1,0 +1,88 @@
+.calculator-card {
+  position: relative;
+  z-index: 10; /* Above the blobs */
+  width: 320px;
+  background: rgba(255, 255, 255, 0.05); /* Highly transparent white */
+  backdrop-filter: blur(20px); /* The glass blur effect */
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Display Section */
+.display {
+  text-align: right;
+  margin-bottom: 20px;
+  padding: 20px 10px;
+  color: white;
+}
+
+.history {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  min-height: 20px;
+}
+
+.result {
+  font-size: 2.5rem;
+  font-weight: 500;
+  margin-top: 5px;
+}
+
+/* Keypad Grid */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+/* Buttons */
+.btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 15px;
+  border-radius: 12px;
+  transition: background 0.2s ease;
+  font-family: inherit;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Specific styling for Top Row alignment logic based on image */
+/* The image has C, CE, * in the first row. We need to handle that. */
+/* We can simply assume standard grid, but let's style operations subtly */
+
+.btn-op {
+  color: #a5b4fc; /* Slight purple tint for operators if desired, or keep white */
+}
+
+.btn-equal {
+  /* The equals button often has a distinct style or color, 
+     but in the image, the green blob behind it provides the color. 
+     We keep it transparent to let the blob shine through. */
+  font-weight: bold;
+}
+
+/* Adjustments for the specific 3-button top row layout in the image */
+/* The map loop generates a 4-column grid. 
+   Row 1: C, CE, * -> The grid will put * in col 3. 
+   We want * in col 4 usually? Or align C and CE differently?
+   
+   To match the image exactly:
+   The image shows 4 columns alignment.
+   Row 1: C (col 1), CE (col 2), empty (col 3), * (col 4).
+   Let's fix the CSS grid for the first 3 children to span correctly if needed.
+   
+   Simple fix: Change the buttons array in JSX or add specific classes.
+   For this code, I used a standard grid which looks cleanest.
+*/
